@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="100%" height="100%" fill="none">
+  <defs>
+    <style>
+      @keyframes pulse {
+        0%, 100% { opacity: 0.4; transform: scale(1); }
+        50% { opacity: 0.9; transform: scale(1.08); filter: drop-shadow(0 0 10px #06B6D4); }
+      }
+      @keyframes drift {
+        0%, 100% { transform: translateY(0px) rotate(0deg); }
+        50% { transform: translateY(-8px) rotate(0.5deg); }
+      }
+      .anim-pulse {
+        transform-origin: center;
+        animation: pulse 4s ease-in-out infinite;
+      }
+      .anim-drift { animation: drift 6s ease-in-out infinite; }
+      
+      .tree-node { stroke-width: 1.5; }
+      .tree-edge { stroke: rgba(6, 182, 212, 0.25); stroke-width: 1.5; fill: none; }
+    </style>
+
+    <linearGradient id="neon-cyan" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#06B6D4" />
+      <stop offset="100%" stop-color="#3B82F6" />
+    </linearGradient>
+
+    <linearGradient id="neon-purple" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7C3AED" />
+      <stop offset="100%" stop-color="#06B6D4" />
+    </linearGradient>
+
+    <filter id="glow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="6" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Ambient glow in background -->
+  <circle cx="250" cy="250" r="150" fill="#7C3AED" opacity="0.07" filter="url(#glow)" />
+
+  <g class="anim-drift">
+    <!-- ================= DECISION TREE SYSTEM ================= -->
+    <g transform="translate(40, 100)">
+      <!-- Connections/Edges -->
+      <path d="M 40,80 L 110,40 M 40,80 L 110,120" class="tree-edge" />
+      <path d="M 110,40 L 180,20 M 110,40 L 180,60" class="tree-edge" stroke="url(#neon-cyan)" />
+      <path d="M 110,120 L 180,100 M 110,120 L 180,140" class="tree-edge" />
+
+      <!-- Nodes -->
+      <!-- Root Node -->
+      <g transform="translate(40, 80)">
+        <circle cx="0" cy="0" r="10" fill="#161B22" stroke="#06B6D4" stroke-width="2" filter="url(#glow)" />
+        <circle cx="0" cy="0" r="4" fill="#06B6D4" />
+      </g>
+      
+      <!-- Depth 1 Nodes -->
+      <g transform="translate(110, 40)">
+        <circle cx="0" cy="0" r="8" fill="#161B22" stroke="#7C3AED" stroke-width="2" />
+        <circle cx="0" cy="0" r="3" fill="#7C3AED" />
+      </g>
+      <g transform="translate(110, 120)">
+        <circle cx="0" cy="0" r="8" fill="#161B22" stroke="#3B82F6" stroke-width="2" />
+        <circle cx="0" cy="0" r="3" fill="#3B82F6" />
+      </g>
+
+      <!-- Leaf Nodes -->
+      <circle cx="180" cy="20" r="5" fill="#06B6D4" filter="url(#glow)" />
+      <circle cx="180" cy="60" r="5" fill="#7C3AED" />
+      <circle cx="180" cy="100" r="5" fill="#3B82F6" />
+      <circle cx="180" cy="140" r="5" fill="#06B6D4" filter="url(#glow)" />
+      
+      <text x="35" y="110" font-family="sans-serif" font-size="9" fill="#94A3B8">Decision Tree</text>
+    </g>
+
+    <!-- ================= NEURAL NETWORK & MODEL GRAPH ================= -->
+    <g transform="translate(240, 80)">
+      <!-- Network Nodes in Layers -->
+      <!-- Layer 1: Input -->
+      <circle cx="40" cy="30" r="6" fill="#7C3AED" />
+      <circle cx="40" cy="70" r="6" fill="#7C3AED" opacity="0.6" />
+      <circle cx="40" cy="110" r="6" fill="#7C3AED" />
+
+      <!-- Layer 2: Hidden -->
+      <circle cx="100" cy="20" r="6" fill="#06B6D4" />
+      <circle cx="100" cy="50" r="6" fill="#06B6D4" />
+      <circle cx="100" cy="80" r="6" fill="#06B6D4" />
+      <circle cx="100" cy="110" r="6" fill="#06B6D4" />
+
+      <!-- Layer 3: Output -->
+      <circle cx="160" cy="50" r="6" fill="#F8FAFC" filter="url(#glow)" />
+      <circle cx="160" cy="90" r="6" fill="#F8FAFC" />
+
+      <!-- Interconnect Lines -->
+      <g stroke="rgba(255, 255, 255, 0.1)" stroke-width="1">
+        <!-- Input to Hidden -->
+        <line x1="40" y1="30" x2="100" y2="20" />
+        <line x1="40" y1="30" x2="100" y2="50" />
+        <line x1="40" y1="30" x2="100" y2="80" />
+        <line x1="40" y1="70" x2="100" y2="50" />
+        <line x1="40" y1="70" x2="100" y2="80" />
+        <line x1="40" y1="110" x2="100" y2="80" />
+        <line x1="40" y1="110" x2="100" y2="110" />
+
+        <!-- Hidden to Output -->
+        <line x1="100" y1="20" x2="160" y2="50" stroke="url(#neon-cyan)" stroke-width="1.2" />
+        <line x1="100" y1="50" x2="160" y2="50" />
+        <line x1="100" y1="80" x2="160" y2="90" />
+        <line x1="100" y1="110" x2="160" y2="90" stroke="url(#neon-purple)" stroke-width="1.2" />
+      </g>
+      
+      <text x="100" y="140" font-family="sans-serif" font-size="9" fill="#94A3B8" text-anchor="middle">Neural Network</text>
+    </g>
+
+    <!-- ================= FLOATING DATASETS (Matrix Card) ================= -->
+    <g transform="translate(60, 300)" class="anim-pulse">
+      <!-- Glass panel -->
+      <rect x="0" y="0" width="130" height="90" rx="10" fill="rgba(22, 27, 34, 0.8)" stroke="rgba(255,255,255,0.08)" stroke-width="1.2" />
+      
+      <!-- Dataset Header -->
+      <rect x="0" y="0" width="130" height="20" fill="rgba(6, 182, 212, 0.15)" rx="10" />
+      <text x="12" y="13" font-family="monospace" font-size="8" fill="#06B6D4" font-weight="bold">Tensor(4, 4)</text>
+
+      <!-- Matrix Numbers -->
+      <text x="15" y="38" font-family="monospace" font-size="8" fill="#F8FAFC">[[ 0.82  0.11 ]</text>
+      <text x="15" y="52" font-family="monospace" font-size="8" fill="#F8FAFC"> [ 0.45  0.94 ]</text>
+      <text x="15" y="66" font-family="monospace" font-size="8" fill="#F8FAFC"> [ 0.03  0.22 ]</text>
+      <text x="15" y="80" font-family="monospace" font-size="8" fill="#7C3AED"> [ 0.99  0.01 ]]</text>
+    </g>
+
+    <!-- ================= DATA VISUALIZATION GRAPH ================= -->
+    <g transform="translate(230, 270)">
+      <!-- Graph box -->
+      <rect x="0" y="0" width="200" height="120" rx="12" fill="rgba(22, 27, 34, 0.7)" stroke="url(#neon-cyan)" stroke-width="1.5" filter="url(#glow)" />
+      
+      <!-- Axes -->
+      <line x1="20" y1="20" x2="20" y2="100" stroke="rgba(255,255,255,0.2)" stroke-width="1.5" />
+      <line x1="20" y1="100" x2="180" y2="100" stroke="rgba(255,255,255,0.2)" stroke-width="1.5" />
+      
+      <!-- Scatter dots (classification data) -->
+      <!-- Class A (Cyan) -->
+      <circle cx="40" cy="80" r="3.5" fill="#06B6D4" />
+      <circle cx="60" cy="70" r="3.5" fill="#06B6D4" />
+      <circle cx="50" cy="50" r="3.5" fill="#06B6D4" />
+      <circle cx="80" cy="65" r="3.5" fill="#06B6D4" />
+      
+      <!-- Class B (Purple) -->
+      <circle cx="110" cy="40" r="3.5" fill="#7C3AED" />
+      <circle cx="130" cy="30" r="3.5" fill="#7C3AED" />
+      <circle cx="140" cy="55" r="3.5" fill="#7C3AED" />
+      <circle cx="160" cy="25" r="3.5" fill="#7C3AED" />
+
+      <!-- Decision Boundary (Line splitting classes) -->
+      <path d="M 30,95 C 60,85 100,50 170,15" fill="none" stroke="#F8FAFC" stroke-width="2" stroke-dasharray="6 4" />
+      
+      <text x="100" y="114" font-family="sans-serif" font-size="8" fill="#94A3B8" text-anchor="middle">Model classification boundary</text>
+    </g>
+  </g>
+</svg>

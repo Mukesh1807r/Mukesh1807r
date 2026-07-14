@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="100%" height="100%" fill="none">
+  <defs>
+    <style>
+      @keyframes pulse {
+        0%, 100% { transform: scale(1); opacity: 0.8; }
+        50% { transform: scale(1.05); opacity: 1; filter: drop-shadow(0 0 15px rgba(6, 182, 212, 0.8)); }
+      }
+      @keyframes float {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-10px); }
+      }
+      @keyframes rotate-slow {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+      }
+      .anim-pulse {
+        transform-origin: 250px 250px;
+        animation: pulse 4s ease-in-out infinite;
+      }
+      .anim-float {
+        animation: float 6s ease-in-out infinite;
+      }
+      .anim-rotate {
+        transform-origin: 250px 250px;
+        animation: rotate-slow 20s linear infinite;
+      }
+      .circuit-line {
+        stroke-dasharray: 4, 8;
+        animation: dash 5s linear infinite;
+      }
+      @keyframes dash {
+        to { stroke-dashoffset: -20; }
+      }
+    </style>
+
+    <!-- Gradients -->
+    <linearGradient id="ai-grad-primary" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#06B6D4" />
+      <stop offset="50%" stop-color="#3B82F6" />
+      <stop offset="100%" stop-color="#7C3AED" />
+    </linearGradient>
+
+    <linearGradient id="chip-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E293B" />
+      <stop offset="100%" stop-color="#0F172A" />
+    </linearGradient>
+
+    <!-- Glowing Filters -->
+    <filter id="neon-glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background Glow -->
+  <circle cx="250" cy="250" r="150" fill="#06B6D4" opacity="0.1" filter="url(#neon-glow)" />
+
+  <g class="anim-float">
+    <!-- Rotating Circuit Rings -->
+    <circle cx="250" cy="250" r="210" stroke="rgba(6, 182, 212, 0.2)" stroke-width="1.5" stroke-dasharray="40 100" class="anim-rotate" />
+    <circle cx="250" cy="250" r="180" stroke="rgba(124, 58, 237, 0.15)" stroke-width="1" stroke-dasharray="80 50" class="anim-rotate" style="animation-direction: reverse;" />
+
+    <!-- Brain Neural Outline (Circuit-style lobes) -->
+    <g class="anim-pulse" filter="url(#neon-glow)" opacity="0.9">
+      <!-- Left Lobe Paths -->
+      <path d="M 250,110 C 180,110 120,150 120,220 C 120,260 140,290 140,310 C 140,330 110,340 110,370 C 110,410 160,420 200,420 C 230,420 240,400 250,400" 
+            stroke="url(#ai-grad-primary)" stroke-width="3" stroke-linecap="round" fill="none" />
+      <!-- Right Lobe Paths -->
+      <path d="M 250,110 C 320,110 380,150 380,220 C 380,260 360,290 360,310 C 360,330 390,340 390,370 C 390,410 340,420 300,420 C 270,420 260,400 250,400" 
+            stroke="url(#ai-grad-primary)" stroke-width="3" stroke-linecap="round" fill="none" />
+      
+      <!-- Internal Brain Details (AI Lines) -->
+      <path d="M 250,140 C 200,140 170,180 170,220 C 170,270 210,290 250,290" stroke="#06B6D4" stroke-width="2" fill="none" />
+      <path d="M 250,140 C 300,140 330,180 330,220 C 330,270 290,290 250,290" stroke="#7C3AED" stroke-width="2" fill="none" />
+
+      <path d="M 250,330 C 210,330 180,350 180,380 C 180,400 210,400 250,400" stroke="#3B82F6" stroke-width="1.5" fill="none" />
+      <path d="M 250,330 C 290,330 320,350 320,380 C 320,400 290,400 250,400" stroke="#3B82F6" stroke-width="1.5" fill="none" />
+    </g>
+
+    <!-- Processor Chip in Center -->
+    <g transform="translate(210, 210)">
+      <!-- Chip shadow and base -->
+      <rect x="0" y="0" width="80" height="80" rx="10" fill="url(#chip-grad)" stroke="rgba(255,255,255,0.12)" stroke-width="1.5" />
+      
+      <!-- CPU Inner core -->
+      <rect x="15" y="15" width="50" height="50" rx="6" fill="#0D1117" stroke="url(#ai-grad-primary)" stroke-width="2" filter="url(#neon-glow)" />
+
+      <!-- Chip Pin connections radiating outwards -->
+      <!-- Top Pins -->
+      <path d="M 20,-10 L 20,0 M 40,-10 L 40,0 M 60,-10 L 60,0" stroke="#06B6D4" stroke-width="2" stroke-linecap="round" />
+      <!-- Bottom Pins -->
+      <path d="M 20,80 L 20,90 M 40,80 L 40,90 M 60,80 L 60,90" stroke="#7C3AED" stroke-width="2" stroke-linecap="round" />
+      <!-- Left Pins -->
+      <path d="M -10,20 L 0,20 M -10,40 L 0,40 M -10,60 L 0,60" stroke="#06B6D4" stroke-width="2" stroke-linecap="round" />
+      <!-- Right Pins -->
+      <path d="M 80,20 L 90,20 M 80,40 L 90,40 M 80,60 L 90,60" stroke="#7C3AED" stroke-width="2" stroke-linecap="round" />
+
+      <!-- Glowing Code Text on CPU -->
+      <text x="40" y="46" font-family="monospace" font-size="16" fill="#F8FAFC" font-weight="bold" text-anchor="middle">AI</text>
+    </g>
+
+    <!-- Neural Network Nodes & Links Overlay -->
+    <!-- Node links -->
+    <line x1="160" y1="180" x2="210" y2="230" stroke="rgba(6, 182, 212, 0.4)" stroke-width="1.5" />
+    <line x1="340" y1="180" x2="290" y2="230" stroke="rgba(124, 58, 237, 0.4)" stroke-width="1.5" />
+    <line x1="150" y1="320" x2="220" y2="280" stroke="rgba(59, 130, 246, 0.4)" stroke-width="1.5" />
+    <line x1="350" y1="320" x2="280" y2="280" stroke="rgba(6, 182, 212, 0.4)" stroke-width="1.5" />
+    
+    <!-- Outer brain node points -->
+    <circle cx="160" cy="180" r="6" fill="#06B6D4" filter="url(#neon-glow)" />
+    <circle cx="340" cy="180" r="6" fill="#7C3AED" filter="url(#neon-glow)" />
+    <circle cx="150" cy="320" r="6" fill="#3B82F6" filter="url(#neon-glow)" />
+    <circle cx="350" cy="320" r="6" fill="#06B6D4" filter="url(#neon-glow)" />
+    
+    <!-- Tiny nodes -->
+    <circle cx="250" cy="125" r="4.5" fill="#F8FAFC" filter="url(#neon-glow)" />
+    <circle cx="250" cy="375" r="4.5" fill="#3B82F6" filter="url(#neon-glow)" />
+  </g>
+</svg>

@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="100%" height="100%">
+  <defs>
+    <style>
+      @keyframes pulse {
+        0%, 100% { opacity: 0.2; }
+        50% { opacity: 0.5; }
+      }
+      @keyframes float {
+        0%, 100% { transform: translateY(0) rotate(0deg); }
+        50% { transform: translateY(-10px) rotate(1deg); }
+      }
+      .pulse-element { animation: pulse 6s ease-in-out infinite; }
+      .float-element { animation: float 10s ease-in-out infinite; }
+      .net-node { fill: #06B6D4; opacity: 0.7; }
+      .net-node-purple { fill: #7C3AED; opacity: 0.6; }
+      .net-line { stroke: rgba(6, 182, 212, 0.15); stroke-width: 1; fill: none; }
+      .net-line-purple { stroke: rgba(124, 58, 237, 0.12); stroke-width: 1; fill: none; }
+      .star { fill: #F8FAFC; opacity: 0.4; }
+    </style>
+
+    <!-- Background Base Gradient -->
+    <linearGradient id="bg-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0D1117" />
+      <stop offset="50%" stop-color="#0B0E14" />
+      <stop offset="100%" stop-color="#07090D" />
+    </linearGradient>
+
+    <!-- Neon Glow Filters -->
+    <filter id="glow-heavy" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="30" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    
+    <filter id="glow-subtle" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur stdDeviation="3" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <!-- Grid Patterns -->
+    <pattern id="grid" width="60" height="60" patternUnits="userSpaceOnUse">
+      <path d="M 60 0 L 0 0 0 60" fill="none" stroke="rgba(255, 255, 255, 0.02)" stroke-width="1" />
+      <circle cx="0" cy="0" r="1" fill="rgba(255,255,255,0.15)" />
+    </pattern>
+
+    <!-- Hexagon Pattern -->
+    <pattern id="hexagons" width="120" height="207.84" patternUnits="userSpaceOnUse" patternTransform="scale(0.5)">
+      <path d="M 40 0 L 80 0 L 100 34.64 L 80 69.28 L 40 69.28 L 20 34.64 Z M 100 103.92 L 140 103.92 L 160 138.56 L 140 173.2 L 100 173.2 L 80 138.56 Z" 
+            fill="none" stroke="rgba(6, 182, 212, 0.015)" stroke-width="1.5" />
+    </pattern>
+  </defs>
+
+  <!-- Base dark background -->
+  <rect width="100%" height="100%" fill="url(#bg-grad)" />
+
+  <!-- Glowing lights (blurred background circles) -->
+  <circle cx="150" cy="150" r="280" fill="#7C3AED" fill-opacity="0.1" filter="url(#glow-heavy)" />
+  <circle cx="1200" cy="700" r="320" fill="#06B6D4" fill-opacity="0.08" filter="url(#glow-heavy)" />
+  <circle cx="700" cy="400" r="250" fill="#3B82F6" fill-opacity="0.06" filter="url(#glow-heavy)" />
+
+  <!-- Grid overlay -->
+  <rect width="100%" height="100%" fill="url(#grid)" />
+
+  <!-- Hexagon overlay -->
+  <rect width="100%" height="100%" fill="url(#hexagons)" />
+
+  <!-- Technology Mesh & Neural Network (Vector nodes & lines) -->
+  <g class="pulse-element" opacity="0.7">
+    <!-- Links -->
+    <path d="M 100,100 L 250,80 L 320,200 L 200,280 L 100,100 Z" class="net-line" />
+    <path d="M 250,80 L 400,150 L 320,200 Z" class="net-line" stroke="url(#accent-grad)" />
+    <path d="M 200,280 L 350,380 L 500,300 L 320,200 Z" class="net-line-purple" />
+    
+    <path d="M 1200,150 L 1320,280 L 1150,380 L 1050,220 L 1200,150 Z" class="net-line" />
+    <path d="M 1320,280 L 1400,450 L 1250,500 L 1150,380 Z" class="net-line-purple" />
+    
+    <path d="M 150,680 L 280,620 L 390,750 L 220,820 L 150,680 Z" class="net-line" />
+    <path d="M 280,620 L 420,550 L 520,680 L 390,750 Z" class="net-line-purple" />
+    
+    <path d="M 980,680 L 1100,600 L 1250,720 L 1120,800 L 980,680 Z" class="net-line" />
+
+    <!-- Nodes -->
+    <circle cx="100" cy="100" r="3" class="net-node" />
+    <circle cx="250" cy="80" r="4.5" class="net-node-purple" filter="url(#glow-subtle)" />
+    <circle cx="320" cy="200" r="3" class="net-node" />
+    <circle cx="200" cy="280" r="4.5" class="net-node" />
+    <circle cx="400" cy="150" r="3" class="net-node-purple" />
+    <circle cx="350" cy="380" r="5" class="net-node" filter="url(#glow-subtle)" />
+    <circle cx="500" cy="300" r="3.5" class="net-node-purple" />
+
+    <circle cx="1200" cy="150" r="4.5" class="net-node" filter="url(#glow-subtle)" />
+    <circle cx="1320" cy="280" r="3" class="net-node-purple" />
+    <circle cx="1150" cy="380" r="5" class="net-node" filter="url(#glow-subtle)" />
+    <circle cx="1050" cy="220" r="3.5" class="net-node" />
+    <circle cx="1400" cy="450" r="4" class="net-node-purple" />
+    <circle cx="1250" cy="500" r="3" class="net-node" />
+
+    <circle cx="150" cy="680" r="3" class="net-node-purple" />
+    <circle cx="280" cy="620" r="5" class="net-node" filter="url(#glow-subtle)" />
+    <circle cx="390" cy="750" r="3.5" class="net-node" />
+    <circle cx="220" cy="820" r="4.5" class="net-node-purple" />
+    <circle cx="420" cy="550" r="3" class="net-node" />
+    <circle cx="520" cy="680" r="4.5" class="net-node-purple" filter="url(#glow-subtle)" />
+
+    <circle cx="980" cy="680" r="4" class="net-node" />
+    <circle cx="1100" cy="600" r="3" class="net-node-purple" />
+    <circle cx="1250" cy="720" r="5" class="net-node" filter="url(#glow-subtle)" />
+    <circle cx="1120" cy="800" r="3.5" class="net-node-purple" />
+  </g>
+
+  <!-- Circuit Traces / Tech Grid Connections -->
+  <g stroke="rgba(6, 182, 212, 0.08)" stroke-width="1.5" fill="none">
+    <path d="M 0,450 L 200,450 L 250,500 L 500,500" />
+    <circle cx="250" cy="500" r="2.5" fill="#06B6D4" opacity="0.4" />
+    <circle cx="500" cy="500" r="2.5" fill="#7C3AED" opacity="0.4" />
+
+    <path d="M 1440,450 L 1240,450 L 1190,400 L 940,400" />
+    <circle cx="1190" cy="400" r="2.5" fill="#7C3AED" opacity="0.4" />
+    <circle cx="940" cy="400" r="2.5" fill="#06B6D4" opacity="0.4" />
+    
+    <path d="M 720,0 L 720,200 L 670,250 L 670,350" />
+    <circle cx="670" cy="250" r="2" fill="#06B6D4" opacity="0.3" />
+  </g>
+
+  <!-- Tiny Glowing Stars / Noise -->
+  <g class="float-element">
+    <circle cx="70" cy="250" r="1" class="star" />
+    <circle cx="200" cy="180" r="1.5" class="star" opacity="0.6" />
+    <circle cx="480" cy="90" r="1" class="star" />
+    <circle cx="650" cy="160" r="1.2" class="star" opacity="0.5" />
+    <circle cx="820" cy="240" r="1" class="star" />
+    <circle cx="1100" cy="90" r="1.8" class="star" opacity="0.7" />
+    <circle cx="1300" cy="220" r="1" class="star" />
+    <circle cx="1380" cy="80" r="1.5" class="star" opacity="0.3" />
+    
+    <circle cx="120" cy="800" r="1.5" class="star" opacity="0.5" />
+    <circle cx="320" cy="720" r="1" class="star" />
+    <circle cx="620" cy="850" r="1.2" class="star" opacity="0.4" />
+    <circle cx="850" cy="780" r="1" class="star" />
+    <circle cx="1020" cy="820" r="1.5" class="star" opacity="0.6" />
+    <circle cx="1220" cy="790" r="1" class="star" />
+    <circle cx="1350" cy="850" r="1.3" class="star" opacity="0.5" />
+  </g>
+</svg>

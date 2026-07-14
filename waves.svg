@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 120" width="100%" height="100%" fill="none">
+  <defs>
+    <style>
+      @keyframes wave-float {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-4px); }
+      }
+      .anim-wave-1 { animation: wave-float 6s ease-in-out infinite; }
+      .anim-wave-2 { animation: wave-float 8s ease-in-out infinite 1s; }
+      .anim-wave-3 { animation: wave-float 5s ease-in-out infinite 2s; }
+    </style>
+
+    <!-- Wave Gradients -->
+    <linearGradient id="wave-grad-primary" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#7C3AED" stop-opacity="0.8" />
+      <stop offset="50%" stop-color="#3B82F6" stop-opacity="0.8" />
+      <stop offset="100%" stop-color="#06B6D4" stop-opacity="0.8" />
+    </linearGradient>
+
+    <linearGradient id="wave-grad-secondary" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.4" />
+      <stop offset="50%" stop-color="#7C3AED" stop-opacity="0.4" />
+      <stop offset="100%" stop-color="#3B82F6" stop-opacity="0.4" />
+    </linearGradient>
+    
+    <linearGradient id="wave-grad-tertiary" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#06B6D4" stop-opacity="0.2" />
+      <stop offset="100%" stop-color="#7C3AED" stop-opacity="0.2" />
+    </linearGradient>
+
+    <!-- Glowing Filter -->
+    <filter id="wave-glow" x="-10%" y="-30%" width="120%" height="160%">
+      <feGaussianBlur stdDeviation="6" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Layer 3: Background Wave (Muted Teal/Blue) -->
+  <path class="anim-wave-3" d="M 0,60 C 240,10 480,100 720,70 C 960,40 1200,90 1440,50 L 1440,120 L 0,120 Z" fill="url(#wave-grad-tertiary)" />
+
+  <!-- Layer 2: Middle Wave (Semi-transparent Blue/Purple) -->
+  <path class="anim-wave-2" d="M 0,80 C 300,110 600,40 900,90 C 1200,140 1350,90 1440,70 L 1440,120 L 0,120 Z" fill="url(#wave-grad-secondary)" />
+
+  <!-- Layer 1: Foreground Glowing Wave (Solid/Semi gradient line with fill) -->
+  <path class="anim-wave-1" d="M 0,40 C 200,90 450,20 700,75 C 950,130 1200,50 1440,80 L 1440,120 L 0,120 Z" fill="url(#wave-grad-primary)" filter="url(#wave-glow)" />
+
+  <!-- Stylized floating nodes on the top wave -->
+  <g class="anim-wave-1">
+    <circle cx="200" cy="90" r="3" fill="#06B6D4" filter="url(#wave-glow)" />
+    <circle cx="700" cy="75" r="4.5" fill="#7C3AED" filter="url(#wave-glow)" />
+    <circle cx="1200" cy="50" r="3" fill="#3B82F6" filter="url(#wave-glow)" />
+  </g>
+</svg>
